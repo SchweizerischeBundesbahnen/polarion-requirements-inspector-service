@@ -31,7 +31,7 @@ test = [
     # for debug source code for pytest --> see tox.ini section [testenv]
     "docker==7.2.0",
     "pytest==9.2.0",
-    "httpx==0.28.1",
+    "httpx==0.29.0",
     "coverage==7.17.5",
 ]
 
