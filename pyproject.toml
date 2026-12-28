@@ -7,10 +7,10 @@ authors = [
 ]
 license = "Apache-2.0"
 readme = "README.md"
-requires-python = ">=3.14,<3.15"
+requires-python = ">=3.15,<3.16"
 
 dependencies = [
-    "python-requirements-inspector @ https://github.com/SchweizerischeBundesbahnen/python-requirements-inspector/releases/download/4.3.0/python_requirements_inspector-4.3.0-py3-none-any.whl",
+    "python-requirements-inspector @ https://github.com/SchweizerischeBundesbahnen/python-requirements-inspector/releases/download/5.0.0/python_requirements_inspector-5.0.0-py3-none-any.whl",
     "fastapi==0.168.4",
     "uvicorn==0.58.0",
 ]
@@ -150,7 +150,7 @@ line-ending = "lf"
 quote-style = "double"
 
 [tool.ty.environment]
-python-version = "3.14"  # Match requires-python
+python-version = "3.15"  # Match requires-python
 
 [tool.ty.src]
 # Same scope as the former mypy config: the application code, not the tests.
