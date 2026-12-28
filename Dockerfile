@@ -3,7 +3,8 @@ FROM ghcr.io/astral-sh/uv:0.14.0@sha256:63f073253f2826c7776cfd6072c08003422c4ada
 
 # ---------------------------------------------------------------- rootfs stage
 # UBI micro has no package manager. dnf of the full UBI image upgrades it and adds what the service needs:
-# the rpm database lists every package, and dnf and rpm stay out of the runtime.
+# the rpm database lists every package, and dnf and rpm stay out of the runtime. useradd comes from the full
+# image too. UBI has glibc, so the pre-compiled wheels work.
 FROM registry.access.redhat.com/ubi10/ubi-micro:10.3-1797495513@sha256:1521ee33ad17174d49e378027232eaf0ca114288e4db3a1d9e6a1a73febfd805 AS micro
 FROM registry.access.redhat.com/ubi10/ubi:10.3-1797916092@sha256:ed981255cbea5a1bab30f599846805f28e16c15eb56a8c3d780978cf2fa0c552 AS rootfs
 COPY --from=micro / /rootfs
@@ -46,6 +47,7 @@ ENV WORKING_DIR="/opt/requirements_inspector" \
 
 WORKDIR ${WORKING_DIR}
 
+# Owned by root. uv installs both readable for every user, so the service user needs no chmod.
 COPY --from=python /opt/python /opt/python
 COPY --from=python /opt/requirements_inspector/.venv ${WORKING_DIR}/.venv
 
