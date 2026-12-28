@@ -92,3 +92,11 @@ Polarion Requirements Inspector Service provides the following endpoints:
 docker build -t polarion-requirements-inspector-service:local .
 container-structure-test test --image polarion-requirements-inspector-service:local --config .config/container-structure-test.yaml
 ```
+
+## Vulnerability scan
+
+The workflow `.github/workflows/vulnerability-scan.yml` runs grype on the image every day, on pull requests that change the `Dockerfile`, and on demand. It fails on a high or critical finding that has a fix, and uploads these findings to the Security tab and the pull request. Run grype locally to see the others. A scheduled run that fails opens an issue with the `security` label, or comments on the open one.
+
+```bash
+grype polarion-requirements-inspector-service:local
+```
