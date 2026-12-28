@@ -1,6 +1,10 @@
 # Polarion Requirements Inspector Service
 Service providing REST API to use Polarion Requirements Inspector functionality
 
+## Requirements
+
+The image is based on Red Hat UBI 10. On x86_64 it needs a CPU with x86-64-v3 support (AVX2, roughly Intel Haswell or AMD Excavator and newer). On an older CPU, or in a VM that hides these features, the container stops with `Fatal glibc error: CPU does not support x86-64-v3`.
+
 ## Build Docker image
 
 ```bash

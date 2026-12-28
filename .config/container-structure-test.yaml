@@ -13,3 +13,16 @@ commandTests:
     command: python
     args: [-c, import ssl; print(ssl.OPENSSL_VERSION)]
     expectedOutput: [OpenSSL 3.*]
+  # Python and the venv are built in a stage of their own, the healthcheck probes with Python
+  - name: The image has no package manager, no uv and no curl
+    command: python
+    args: [-c, 'import shutil, sys; sys.exit(", ".join(t for t in ("dnf", "microdnf", "rpm", "uv", "pip", "curl", "gcc") if shutil.which(t)) or None)']
+    exitCode: 0
+  - name: The dev and test tools are not installed
+    command: python
+    args: [-c, 'import importlib.util, sys; sys.exit(any(importlib.util.find_spec(m) for m in ("tox", "pytest", "ruff", "ty", "pre_commit")))']
+    exitCode: 0
+  - name: The image is UBI 10
+    command: python
+    args: [-c, 'import platform; r = platform.freedesktop_os_release(); print(r["ID"], r["VERSION_ID"])']
+    expectedOutput: [rhel 10\.]
