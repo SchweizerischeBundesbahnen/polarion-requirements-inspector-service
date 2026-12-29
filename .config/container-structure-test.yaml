@@ -13,7 +13,11 @@ commandTests:
     command: python
     args: [-c, import ssl; print(ssl.OPENSSL_VERSION)]
     expectedOutput: [OpenSSL 3.*]
-  # Python and the venv are built in a stage of their own, the healthcheck probes with Python
+  - name: The healthcheck binary runs
+    command: container-healthcheck
+    args: [--version]
+    exitCode: 0
+  # Python and the venv are built in a stage of their own, the healthcheck has a binary of its own
   - name: The image has no package manager, no uv and no curl
     command: python
     args: [-c, 'import shutil, sys; sys.exit(", ".join(t for t in ("dnf", "microdnf", "rpm", "uv", "pip", "curl", "gcc") if shutil.which(t)) or None)']
@@ -26,3 +30,7 @@ commandTests:
     command: python
     args: [-c, 'import platform; r = platform.freedesktop_os_release(); print(r["ID"], r["VERSION_ID"])']
     expectedOutput: [rhel 10\.]
+  - name: Python finds the CA certificates of the image
+    command: python
+    args: [-c, 'import ssl; print(len(ssl.create_default_context().get_ca_certs()) > 50)']
+    expectedOutput: ['True']
