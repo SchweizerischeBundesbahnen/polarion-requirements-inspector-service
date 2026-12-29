@@ -1,5 +1,6 @@
 # Copy uv from official image
 FROM ghcr.io/astral-sh/uv:0.14.0@sha256:63f073253f2826c7776cfd6072c08003422c4ada0ed87c7edc734ad2358f2c7f AS uv-source
+FROM ghcr.io/intechcore/container-healthcheck:0.1.6@sha256:102b99c45ae846f37aa11f1926c8c2c8591345c214558c82c1c4322dd27ff8f3 AS healthcheck
 
 # ---------------------------------------------------------------- rootfs stage
 # UBI micro has no package manager. dnf of the full UBI image upgrades it and adds what the service needs:
@@ -56,6 +57,7 @@ RUN date -u +'%Y-%m-%dT%H:%M:%SZ' > "${WORKING_DIR}/.build_timestamp"
 
 # Copy application code
 COPY ./app/*.py ${WORKING_DIR}/app/
+COPY --from=healthcheck /container-healthcheck /usr/local/bin/container-healthcheck
 COPY --chmod=755 entrypoint.sh ${WORKING_DIR}/entrypoint.sh
 
 # Add venv to PATH
@@ -67,9 +69,9 @@ USER 1000:1000
 
 EXPOSE ${PORT}
 
-# Healthcheck
+# Asks /version on PORT
 HEALTHCHECK --interval=5s --timeout=3s --start-period=5s --retries=3 \
-  CMD ["python", "-I", "app/healthcheck_probe.py"]
+  CMD ["container-healthcheck", "--path", "/version"]
 
 ENTRYPOINT ["./entrypoint.sh"]
 
