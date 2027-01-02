@@ -1,5 +1,20 @@
 # Changelog
 
+## [3.3.0](https://github.com/SchweizerischeBundesbahnen/polarion-requirements-inspector-service/compare/v3.2.0...v3.3.0) (2027-01-02)
+
+
+### Features
+
+* move the image to UBI 10 micro ([#171](https://github.com/SchweizerischeBundesbahnen/polarion-requirements-inspector-service/issues/171)) ([f6962b9](https://github.com/SchweizerischeBundesbahnen/polarion-requirements-inspector-service/commit/f6962b99dc97c92cb45e2de62cfc7cdb822c7393))
+
+
+### Bug Fixes
+
+* **deps:** update dependency coverage to v7.18.1 ([1960242](https://github.com/SchweizerischeBundesbahnen/polarion-requirements-inspector-service/commit/1960242b3dc50cbbea5eea2ae554e6c33786bb91))
+* **deps:** update dependency fastapi to v0.170.1 ([ab3e49b](https://github.com/SchweizerischeBundesbahnen/polarion-requirements-inspector-service/commit/ab3e49be43439b680c80c25efbdc1ebd6bfff931))
+* **deps:** update dependency fastapi to v0.170.3 ([87072ca](https://github.com/SchweizerischeBundesbahnen/polarion-requirements-inspector-service/commit/87072ca9e4a595c40bbc441e5f8af66ce1d1dd1b))
+* **deps:** update dependency fastapi to v0.170.4 ([c789f5d](https://github.com/SchweizerischeBundesbahnen/polarion-requirements-inspector-service/commit/c789f5d488884d12d7fd77d780ab80955bf9e62a))
+
 ## [3.2.0](https://github.com/SchweizerischeBundesbahnen/polarion-requirements-inspector-service/compare/v3.1.0...v3.2.0) (2026-12-28)
 
 
